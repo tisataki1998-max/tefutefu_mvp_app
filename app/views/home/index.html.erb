@@ -1,0 +1,116 @@
+<% content_for :title, "てふてふ - 日々を綴る記録帳" %>
+<% content_for :head do %>
+  <meta name="description" content="日常や好きなことを、自分らしい形で日付ごとに綴じていく記録帳。てふてふのコンセプトをご紹介します。">
+<% end %>
+
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+
+<main id="main-content">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__content">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> 日々を綴じる、あなたの記録帳</p>
+      <h1 id="hero-title">
+        きょうのことを、<br>
+        <span class="marker">好きなかたち</span>で<br>
+        綴じていく。
+      </h1>
+      <p class="hero__lead">
+        日常の出来事や好きなことを、日付ごとにひとつの場所へ。
+        てふてふは、自分のための記録を少しずつ重ねていく記録帳型Webサービスです。
+      </p>
+      <div class="hero__actions">
+        <% if authenticated? %>
+          <%= link_to new_record_page_path, class: "button button--primary" do %>
+            新しい記録をつくる <span aria-hidden="true">→</span>
+          <% end %>
+          <%= link_to "記録帳を開く", notebook_path, class: "button" %>
+        <% else %>
+          <%= link_to new_registration_path, class: "button button--primary" do %>
+            アカウントを作成 <span aria-hidden="true">→</span>
+          <% end %>
+        <% end %>
+        <a class="text-link" href="#features">てふてふの特徴を見る</a>
+      </div>
+      <p class="availability">
+        日付を選んで日々の記録を残せます。過去の日付の記録にも対応しています。
+      </p>
+    </div>
+
+    <figure class="hero-art">
+      <div
+        class="journal-spread"
+        role="img"
+        aria-label="方眼紙の記録帳に、日付や短い日記、色紙を添えたイメージ"
+      >
+        <span class="journal-date"><strong>07</strong> 12月 · 日曜日</span>
+        <span class="paper-tape paper-tape--pink" aria-hidden="true"></span>
+        <p class="journal-note journal-note--left">いつもの喫茶店で<br>少しひと休み。</p>
+        <span class="paper-swatch" aria-hidden="true"></span>
+        <span class="paper-tape paper-tape--yellow" aria-hidden="true"></span>
+        <p class="journal-note journal-note--right">帰り道に見つけた<br>小さな花。</p>
+        <span class="journal-sticker" aria-hidden="true">きょうの<br>できごと</span>
+      </div>
+      <figcaption>何気ない一日も、自分だけの一ページに。</figcaption>
+    </figure>
+  </section>
+
+  <section class="about section-block" id="about" aria-labelledby="about-title">
+    <p class="eyebrow">ABOUT TEFUTEFU</p>
+    <h2 id="about-title">手帳のように自由に、<br>日付といっしょに。</h2>
+    <p>
+      紙の手帳やスクラップブックのように、自分らしく残す楽しさ。
+      デジタルだからこそ、日々の記録を日付ごとに整理して振り返れる便利さ。
+      その両方を大切にするサービスを目指しています。
+    </p>
+  </section>
+
+  <section class="features section-block" id="features" aria-labelledby="features-title">
+    <div class="section-heading">
+      <p class="eyebrow">A LITTLE MORE PERSONAL</p>
+      <h2 id="features-title">てふてふが大切にしたいこと</h2>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-card__number" aria-hidden="true">01</span>
+        <h3>自分のために残す</h3>
+        <p>誰かの反応を気にするより、自分のペースで日々を綴ることを大切にします。</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-card__number" aria-hidden="true">02</span>
+        <h3>日付から振り返る</h3>
+        <p>毎日の記録を重ねて、あとから自分の時間を読み返せる体験を目指します。</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-card__number" aria-hidden="true">03</span>
+        <h3>公開は自分で選ぶ</h3>
+        <p>記録は自分だけ、専用リンク、全体公開から選べます。新しい記録は自分だけに設定されています。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="privacy-note section-block" aria-labelledby="privacy-title">
+    <p class="eyebrow">PRIVACY FIRST</p>
+    <h2 id="privacy-title">非公開の記録は、<br>あなた以外には見えません。</h2>
+    <p>
+      公開範囲は投稿ごとに設定できます。非公開の記録は本人だけが閲覧でき、
+      全体公開を選んだ記録だけが「みんなの記録」に表示されます。
+    </p>
+  </section>
+
+  <section
+    class="getting-started section-block"
+    id="getting-started"
+    aria-labelledby="getting-started-title"
+  >
+    <p class="eyebrow">GETTING STARTED</p>
+    <h2 id="getting-started-title">自分の記録帳をはじめましょう。</h2>
+    <p>日付と本文を入力して記録を保存し、一覧から読み返したり編集したりできます。</p>
+    <% if authenticated? %>
+      <%= link_to "新しい記録をつくる", new_record_page_path, class: "text-link" %>
+    <% else %>
+      <%= link_to "アカウントを作成する", new_registration_path, class: "text-link" %>
+    <% end %>
+  </section>
+</main>
+

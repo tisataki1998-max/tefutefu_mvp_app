@@ -1,0 +1,15 @@
+<li class="record-page-card">
+  <div class="record-page-card__meta">
+    <time class="record-page-card__date" datetime="<%= record_page.record_date.iso8601 %>">
+      <%= record_page.record_date.strftime("%Y年%m月%d日") %>
+    </time>
+    <% if show_author %>
+      <span class="record-page-card__author"><%= record_page.user.display_name %></span>
+      <% if record_page.user_id == Current.user.id %>
+        <span class="record-page-card__owner">自分</span>
+      <% end %>
+    <% end %>
+  </div>
+  <p class="record-page__body"><%= record_page.body %></p>
+  <%= link_to "詳細を見る", record_page_path(record_page), class: "text-link" %>
+</li>

@@ -1,0 +1,27 @@
+<% content_for :title, "新しい記録帳 - てふてふ" %>
+
+<main class="auth-page">
+  <p class="eyebrow">MY NOTEBOOKS</p>
+  <h1>新しい記録帳</h1>
+  <p class="auth-page__intro">記録をまとめる記録帳を作成します。</p>
+
+  <% if @record_book.errors.any? %>
+    <div class="form-message form-message--error" role="alert">
+      <ul>
+        <% @record_book.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @record_book, class: "auth-form" do |form| %>
+    <div class="auth-form__field">
+      <%= form.label :name, "記録帳の名前" %>
+      <%= form.text_field :name, required: true, maxlength: 50, autofocus: true %>
+    </div>
+    <%= form.submit "記録帳を作成", class: "button button--primary" %>
+  <% end %>
+
+  <p class="auth-page__footer"><%= link_to "記録帳へ戻る", notebook_path, class: "text-link" %></p>
+</main>

@@ -1,0 +1,27 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <%= link_to root_path, class: "brand", aria: { label: "てふてふ トップへ" } do %>
+      <span class="brand__name">てふてふ</span>
+      <span class="brand__sub" aria-hidden="true">TEFUTEFU</span>
+    <% end %>
+
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <%= link_to "トップ", root_path %>
+      <% if controller_name == "home" %>
+        <%= link_to "サービスについて", "#about" %>
+        <%= link_to "特徴", "#features" %>
+      <% end %>
+      <%= link_to "みんなの記録", explore_path %>
+      <% if authenticated? %>
+        <%= link_to "記録帳", notebook_path %>
+        <%= link_to "タイムライン", timeline_path %>
+        <%= link_to "ページをつくる", new_record_page_path %>
+        <%= link_to "マイページ", account_path %>
+        <%= button_to "ログアウト", session_path, method: :delete, class: "site-nav__logout" %>
+      <% else %>
+        <%= link_to "ログイン", new_session_path %>
+        <%= link_to "新規登録", new_registration_path, class: "site-nav__register" %>
+      <% end %>
+    </nav>
+  </div>
+</header>

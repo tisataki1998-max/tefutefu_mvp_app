@@ -1,0 +1,50 @@
+<% content_for :title, "みんなの記録 - てふてふ" %>
+
+<main class="explore-page">
+  <header class="explore-heading">
+    <div>
+      <p class="eyebrow">EXPLORE</p>
+      <h1>だれかの一日を、そっとめくる。</h1>
+      <p>投稿者が全体公開を選んだ記録だけを表示しています。</p>
+    </div>
+    <%= form_with url: explore_path, method: :get, class: "explore-search", local: true do |form| %>
+      <%= form.search_field :q, value: @query, maxlength: ExploreController::MAX_QUERY_LENGTH, placeholder: "本文やタグで探す", aria: { label: "公開記録を検索" } %>
+      <% if @tag.present? %>
+        <%= form.hidden_field :tag, value: @tag %>
+      <% end %>
+      <%= form.submit "検索", class: "button" %>
+    <% end %>
+  </header>
+
+  <% if @available_tags.any? %>
+    <nav class="explore-tags" aria-label="公開記録のタグで絞り込む">
+      <%= link_to "すべて", explore_path(q: @query), class: ("chip chip--current" if @tag.blank?) %>
+      <% @available_tags.each do |tag| %>
+        <%= link_to "##{tag}", explore_path(q: @query, tag: tag),
+          class: ("chip chip--current" if @tag == tag) %>
+      <% end %>
+    </nav>
+  <% end %>
+
+  <% if @record_pages.any? %>
+    <div class="explore-grid">
+      <%= render partial: "explore/card", collection: @record_pages, as: :record_page %>
+    </div>
+  <% else %>
+    <p class="record-pages-empty">公開されている記録はありません。</p>
+  <% end %>
+
+  <% if @has_previous_page || @has_next_page %>
+    <nav class="timeline-pagination" aria-label="公開記録のページ">
+      <% if @has_previous_page %>
+        <%= link_to "新しい記録", explore_path(q: @query, tag: @tag, page: @page - 1), class: "button" %>
+      <% end %>
+      <span>ページ <%= @page %></span>
+      <% if @has_next_page %>
+        <%= link_to "古い記録", explore_path(q: @query, tag: @tag, page: @page + 1), class: "button" %>
+      <% end %>
+    </nav>
+  <% end %>
+
+  <p class="record-pages-back"><%= link_to "トップへ戻る", root_path, class: "text-link" %></p>
+</main>

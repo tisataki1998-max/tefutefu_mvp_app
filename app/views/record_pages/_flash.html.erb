@@ -1,0 +1,6 @@
+<% if flash[:alert] %>
+  <p class="form-message form-message--error" role="alert"><%= flash[:alert] %></p>
+<% end %>
+<% if flash[:notice] %>
+  <p class="form-message form-message--notice"><%= flash[:notice] %></p>
+<% end %>

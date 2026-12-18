@@ -1,0 +1,18 @@
+<% content_for :title, "記録の削除確認 - てふてふ" %>
+
+<main class="record-pages-page">
+  <h1>この記録を削除しますか？</h1>
+  <p class="record-page-warning">削除した記録は復元できません。</p>
+
+  <article class="record-page-card">
+    <time class="record-page-card__date" datetime="<%= @record_page.record_date.iso8601 %>">
+      <%= @record_page.record_date.strftime("%Y年%m月%d日") %>
+    </time>
+    <div class="record-page__body"><%= @record_page.body %></div>
+  </article>
+
+  <div class="record-page-actions">
+    <%= button_to "完全に削除する", record_page_path(@record_page), method: :delete, class: "button button--danger" %>
+    <%= link_to "削除せずに戻る", record_page_path(@record_page), class: "button" %>
+  </div>
+</main>

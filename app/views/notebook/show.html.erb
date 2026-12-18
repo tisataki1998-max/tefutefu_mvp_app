@@ -1,0 +1,151 @@
+<% content_for :title, "記録帳 - てふてふ" %>
+
+<main class="notebook-page" id="main-content">
+  <header class="notebook-heading">
+    <div>
+      <p class="eyebrow">MY JOURNAL</p>
+      <h1>記録帳</h1>
+    </div>
+    <%= link_to "新しい記録",
+      new_record_page_path(record_book_id: @record_book.id),
+      class: "button button--primary" %>
+  </header>
+
+  <div class="notebook-layout">
+    <aside class="notebook-sidebar" aria-label="記録帳と年月の選択">
+      <h2>わたしの記録帳</h2>
+      <nav class="notebook-years" aria-label="記録帳の切り替え">
+        <% @record_books.each do |record_book| %>
+          <%= link_to record_book.name,
+            notebook_path(record_book_id: record_book.id),
+            class: ("notebook-year-link notebook-year-link--current" if record_book == @record_book),
+            aria: { current: ("page" if record_book == @record_book) } %>
+        <% end %>
+        <%= link_to "＋ 新しい記録帳", new_record_book_path, class: "notebook-year-link" %>
+      </nav>
+
+      <h2 class="notebook-sidebar__years-title">年を選ぶ</h2>
+      <nav class="notebook-years" aria-label="年別の記録">
+        <% @year_links.each do |year| %>
+          <%= link_to "#{year}年", notebook_path(record_book_id: @record_book.id, year: year),
+            class: ("notebook-year-link notebook-year-link--current" if year == @year),
+            aria: { current: ("page" if year == @year) } %>
+        <% end %>
+      </nav>
+    </aside>
+
+    <section class="notebook-content" aria-labelledby="notebook-period-title">
+      <header class="notebook-content__heading">
+        <div>
+          <p class="eyebrow">MY RECORDS</p>
+          <h2 id="notebook-period-title">
+            <%= @record_book.name %> ·
+            <% if @view == :day %>
+              <%= @selected_date.strftime("%Y年%m月%d日") %>
+            <% elsif @view == :month %>
+              <%= @month_date.strftime("%Y年%m月") %>
+            <% else %>
+              <%= @year %>年
+            <% end %>
+          </h2>
+        </div>
+
+        <nav class="notebook-period-nav" aria-label="表示単位">
+          <%= link_to "年", notebook_path(record_book_id: @record_book.id, year: @year),
+            class: ("notebook-period-link notebook-period-link--current" if @view == :year),
+            aria: { current: ("page" if @view == :year) } %>
+          <%= link_to "月",
+            notebook_path(record_book_id: @record_book.id, year: @year, month: @navigation_month),
+            class: ("notebook-period-link notebook-period-link--current" if @view == :month),
+            aria: { current: ("page" if @view == :month) } %>
+          <%= link_to "日",
+            notebook_path(record_book_id: @record_book.id, date: (@selected_date || Date.current).iso8601),
+            class: ("notebook-period-link notebook-period-link--current" if @view == :day),
+            aria: { current: ("page" if @view == :day) } %>
+        </nav>
+      </header>
+
+      <% if @view == :year %>
+        <div class="notebook-months" aria-label="<%= @year %>年の月別記録">
+          <% @months.each do |month| %>
+            <%= link_to notebook_path(
+              record_book_id: @record_book.id,
+              year: @year,
+              month: month[:month]
+            ), class: "notebook-month-card" do %>
+              <strong><%= month[:month] %>月</strong>
+              <span><%= month[:count] %>件の記録</span>
+            <% end %>
+          <% end %>
+        </div>
+      <% elsif @view == :month %>
+        <% previous_month = @month_date.prev_month %>
+        <% next_month = @month_date.next_month %>
+        <nav class="notebook-month-navigation" aria-label="月を移動">
+          <%= link_to "← #{previous_month.strftime("%Y年%m月")}",
+            notebook_path(
+              record_book_id: @record_book.id,
+              year: previous_month.year,
+              month: previous_month.month
+            ),
+            class: "text-link" %>
+          <%= link_to "#{next_month.strftime("%Y年%m月")} →",
+            notebook_path(
+              record_book_id: @record_book.id,
+              year: next_month.year,
+              month: next_month.month
+            ),
+            class: "text-link" %>
+        </nav>
+
+        <ol class="notebook-calendar" aria-label="<%= @month_date.strftime("%Y年%m月") %>のカレンダー">
+          <% %w[日 月 火 水 木 金 土].each do |weekday| %>
+            <li class="notebook-calendar__weekday" aria-hidden="true"><%= weekday %></li>
+          <% end %>
+          <% @calendar_days.each do |day| %>
+            <% count = @record_counts_by_date.fetch(day, 0) %>
+            <li>
+              <%= link_to notebook_path(record_book_id: @record_book.id, date: day.iso8601),
+                class: [
+                  "notebook-calendar__day",
+                  ("notebook-calendar__day--muted" if day.month != @month),
+                  ("notebook-calendar__day--today" if day == Date.current),
+                  ("notebook-calendar__day--has-records" if count.positive?)
+                ].compact.join(" "),
+                aria: { label: "#{day.strftime("%Y年%m月%d日")}、記録#{count}件" } do %>
+                <span class="notebook-calendar__date"><%= day.day %></span>
+                <% if count.positive? %>
+                  <span class="notebook-calendar__count"><%= count %>件</span>
+                <% end %>
+              <% end %>
+            </li>
+          <% end %>
+        </ol>
+        <p class="notebook-hint">日付を選ぶと、その日の記録を確認できます。</p>
+      <% else %>
+        <div class="notebook-day-heading">
+          <p><%= @record_pages.size %>件の記録</p>
+          <%= link_to "この日に記録をつける",
+            new_record_page_path(
+              record_book_id: @record_book.id,
+              record_date: @selected_date.iso8601
+            ),
+            class: "button button--primary" %>
+        </div>
+
+        <% if @record_pages.any? %>
+          <ol class="record-pages-list" aria-label="<%= @selected_date.strftime("%Y年%m月%d日") %>の記録">
+            <%= render partial: "record_pages/feed_item",
+              collection: @record_pages,
+              as: :record_page,
+              locals: { show_author: false } %>
+          </ol>
+        <% else %>
+          <p class="record-pages-empty">この日にはまだ記録がありません。</p>
+        <% end %>
+      <% end %>
+    </section>
+  </div>
+
+  <p class="record-pages-back"><%= link_to "マイページへ戻る", account_path, class: "text-link" %></p>
+</main>
