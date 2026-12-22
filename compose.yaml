@@ -1,0 +1,49 @@
+# ==============================================================================
+# Docker Compose 設定（ローカル開発用）
+# - ブラウザアクセス先: http://localhost:3000
+# - Ruby / Rails      : Dockerfile 参照（Ruby 3.3.14 / Rails 8.1.4.1）
+# - データベース      : PostgreSQL 16
+# ==============================================================================
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: tefutefu_mvp_app_development
+    ports:
+      # ローカルMacのPostgreSQL(5432)と衝突しないよう5433番で公開（webコンテナからは db:5432 で接続）
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tefutefu_mvp_app_development"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        RUBY_VERSION: "3.3.14"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # ローカルホスト（127.0.0.1:3000）からコンテナ内の 3000 番へ接続
+      - "127.0.0.1:3000:3000"
+    environment:
+      RAILS_ENV: development
+      APP_HOST: localhost:3000
+      DATABASE_URL: postgres://postgres:password@db:5432/tefutefu_mvp_app_development
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+    stdin_open: true
+    tty: true
+
+volumes:
+  postgres_data:
+  bundle_cache:
