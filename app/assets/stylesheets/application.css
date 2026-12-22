@@ -1,0 +1,2225 @@
+:root {
+  color-scheme: light;
+  --paper: #fbfaf6;
+  --paper-bright: #fffefa;
+  --ink: #26315c;
+  --ink-soft: #58617d;
+  --grid: #dce2ee;
+  --pink: #efa3b5;
+  --yellow: #f5de6e;
+  --line: 1px solid var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+    "Yu Gothic", Meiryo, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  transform: translateY(-160%);
+  border: var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper-bright);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: var(--line);
+  background: var(--paper);
+}
+
+.site-header__inner {
+  display: flex;
+  max-width: 1160px;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand__name {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.brand__sub {
+  color: var(--ink-soft);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: clamp(0.75rem, 3vw, 2rem);
+}
+
+.site-nav a,
+.text-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.text-link:hover {
+  text-decoration: underline;
+}
+
+main {
+  width: min(100% - 3rem, 1100px);
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(4rem, 8vw, 6.5rem);
+}
+
+.hero__content {
+  max-width: 34rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.marker {
+  background: linear-gradient(transparent 62%, var(--yellow) 62%);
+}
+
+.hero__lead {
+  max-width: 34rem;
+  margin: 1.4rem 0 0;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.3rem;
+  border: var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button--primary {
+  background: var(--ink);
+  color: var(--paper-bright);
+}
+
+.availability {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.hero-art {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.journal-spread {
+  position: relative;
+  min-height: 21rem;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.5rem 1.25rem 1.25rem 0.5rem;
+  background-color: var(--paper-bright);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.35rem 1.35rem;
+  box-shadow: 0.55rem 0.55rem 0 var(--ink);
+  transform: rotate(1deg);
+}
+
+.journal-spread::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--ink);
+  content: "";
+  opacity: 0.25;
+}
+
+.journal-date {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.journal-date strong {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 2rem;
+}
+
+.paper-tape {
+  position: absolute;
+  z-index: 1;
+  width: 5.5rem;
+  height: 1.35rem;
+  opacity: 0.88;
+}
+
+.paper-tape--pink {
+  top: 4.1rem;
+  left: 17%;
+  background: var(--pink);
+  transform: rotate(-9deg);
+}
+
+.paper-tape--yellow {
+  top: 5rem;
+  right: 12%;
+  background: var(--yellow);
+  transform: rotate(7deg);
+}
+
+.journal-note {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(0.85rem, 2.4vw, 1.1rem);
+  line-height: 1.9;
+}
+
+.journal-note--left {
+  top: 7rem;
+  left: 9%;
+}
+
+.journal-note--right {
+  top: 9rem;
+  right: 8%;
+}
+
+.paper-swatch {
+  position: absolute;
+  right: 12%;
+  bottom: 12%;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  border: 1.5px dashed var(--ink);
+  border-radius: 50%;
+  background: var(--pink);
+  transform: rotate(-9deg);
+}
+
+.journal-sticker {
+  position: absolute;
+  bottom: 9%;
+  left: 12%;
+  display: grid;
+  width: 4.6rem;
+  aspect-ratio: 1;
+  place-content: center;
+  border: 1.5px dashed var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: center;
+  transform: rotate(-8deg);
+}
+
+.hero-art figcaption {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.section-block {
+  margin-bottom: clamp(4.5rem, 10vw, 7rem);
+}
+
+.about {
+  max-width: 48rem;
+  margin-right: auto;
+  margin-left: auto;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  border: var(--line);
+  border-radius: 1rem;
+  background: var(--paper-bright);
+  text-align: center;
+}
+
+.section-block h2 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.about > p:last-child,
+.getting-started > p:not(.eyebrow) {
+  max-width: 42rem;
+  margin: 1rem auto 0;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+.features {
+  scroll-margin-top: 6rem;
+}
+
+.section-heading {
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.feature-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.feature-card {
+  position: relative;
+  padding: 1.75rem;
+  border: var(--line);
+  border-radius: 1rem;
+  background: var(--paper-bright);
+}
+
+.feature-card::before {
+  position: absolute;
+  top: -0.65rem;
+  left: 1.5rem;
+  width: 5rem;
+  height: 1.2rem;
+  background: var(--pink);
+  content: "";
+  opacity: 0.9;
+  transform: rotate(-4deg);
+}
+
+.feature-card:nth-child(2)::before {
+  background: var(--yellow);
+  transform: rotate(3deg);
+}
+
+.feature-card:nth-child(3)::before {
+  background: repeating-linear-gradient(45deg, var(--pink) 0 6px, var(--paper) 6px 12px);
+  transform: rotate(-2deg);
+}
+
+.feature-card__number {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.feature-card h3 {
+  margin: 0.5rem 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 1.25rem;
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.getting-started {
+  padding: clamp(2rem, 6vw, 3.5rem);
+  border-radius: 1rem;
+  background: var(--ink);
+  color: var(--paper-bright);
+  text-align: center;
+}
+
+.getting-started .eyebrow {
+  color: #e2e5ef;
+}
+
+.getting-started > p:not(.eyebrow) {
+  color: #e2e5ef;
+}
+
+.getting-started .text-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: var(--paper-bright);
+}
+
+.site-footer {
+  padding: 1.5rem;
+  border-top: var(--line);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.auth-page {
+  max-width: 34rem;
+  min-height: calc(100vh - 8rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 5rem) 0;
+}
+
+.auth-page h1,
+.account-page h1 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.auth-page__intro,
+.auth-page__footer,
+.account-page__email {
+  color: var(--ink-soft);
+}
+
+.auth-form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.auth-form__field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.auth-form__field label {
+  font-weight: 700;
+}
+
+.auth-form__field input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.8rem;
+  border: var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper-bright);
+  color: var(--ink);
+  font: inherit;
+}
+
+.auth-form__field input:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+.auth-form .button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.form-message {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: var(--line);
+  border-radius: 0.5rem;
+}
+
+.form-message--error {
+  border-color: #9c2c45;
+  color: #84233a;
+}
+
+.form-message--notice {
+  border-color: #42644c;
+  color: #34523d;
+}
+
+.auth-page__footer {
+  margin-top: 1.5rem;
+}
+
+.account-page {
+  max-width: 48rem;
+  min-height: calc(100vh - 8rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 5rem) 0;
+}
+
+.account-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: var(--line);
+  border-radius: 1rem;
+  background: var(--paper-bright);
+}
+
+.account-card__name {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.account-card__email {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+}
+
+.account-card form {
+  margin: 0;
+}
+
+.account-card__actions,
+.record-page-actions,
+.record-pages-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.account-card__actions {
+  justify-content: flex-end;
+}
+
+.record-pages-page {
+  max-width: 48rem;
+  min-height: calc(100vh - 8rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 4.5rem) 0;
+}
+
+.record-pages-heading {
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.record-pages-heading h1,
+.record-pages-page > h1 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.record-pages-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-page-card {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: var(--line);
+  border-radius: 1rem;
+  background: var(--paper-bright);
+}
+
+.record-page-card__date {
+  display: block;
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.record-page-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.8rem;
+}
+
+.record-page-card__author {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.record-page-card__owner {
+  padding: 0.1rem 0.55rem;
+  border: 1px dashed var(--ink-soft);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.record-page__body {
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.record-page-card > .text-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.record-pages-empty,
+.record-pages-back {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.record-page-form {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.record-page-form__field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.record-page-form__field label {
+  font-weight: 700;
+}
+
+.record-page-form__field input,
+.record-page-form__field textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper-bright);
+  color: var(--ink);
+  font: inherit;
+}
+
+.record-page-form__field input {
+  min-height: 3rem;
+}
+
+.record-page-form__field textarea {
+  min-height: 16rem;
+  resize: vertical;
+}
+
+.record-page-form__field input:focus-visible,
+.record-page-form__field textarea:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+.record-page-form__hint {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.record-page-actions {
+  margin-top: 1.5rem;
+}
+
+.record-page-actions form {
+  margin: 0;
+}
+
+.button--danger {
+  background: #84233a;
+  color: var(--paper-bright);
+}
+
+.record-page-warning {
+  margin: 0.75rem 0 1.5rem;
+  color: #84233a;
+  font-weight: 700;
+}
+
+.timeline-notice {
+  margin: 0 0 1.5rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--pink);
+  background: var(--paper-bright);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.timeline-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+
+.timeline-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.timeline-heading h1,
+.timeline-sheet__header h2,
+.timeline-empty h2 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+.timeline-heading h1 {
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+}
+
+.timeline-heading__description {
+  max-width: 40rem;
+  margin: 0.6rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.timeline-sheet {
+  position: relative;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: var(--line);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(38, 49, 92, 0.08) 1px, transparent 1.5px) 0 0 / 1rem 1rem,
+    #f7f5ef;
+  box-shadow: 0.35rem 0.4rem 0 rgba(38, 49, 92, 0.08);
+}
+
+.timeline-sheet__header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--grid);
+}
+
+.timeline-sheet__mark {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border: 1px dashed var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  font-size: 1.2rem;
+}
+
+.timeline-sheet__header .eyebrow {
+  margin-bottom: 0.1rem;
+}
+
+.timeline-sheet__header h2 {
+  font-size: 1.2rem;
+}
+
+.timeline-sheet__count {
+  margin-left: auto;
+  padding: 0.2rem 0.7rem;
+  border: 1px dashed var(--ink-soft);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+.timeline-list {
+  position: relative;
+  gap: 1.1rem;
+  margin: 1.25rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.timeline-list::before {
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 0.35rem;
+  border-left: 1px dashed #b7bfd1;
+  content: "";
+}
+
+.timeline-list .record-page-card {
+  position: relative;
+  border-radius: 0.75rem;
+  box-shadow: 0.2rem 0.25rem 0 rgba(38, 49, 92, 0.06);
+}
+
+.timeline-list .record-page-card::before {
+  position: absolute;
+  top: 1.65rem;
+  left: -1.6rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid #f7f5ef;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 0 1px var(--ink-soft);
+  content: "";
+}
+
+.timeline-list .record-page-card:nth-child(even) {
+  transform: rotate(0.25deg);
+}
+
+.timeline-list .record-page-card:nth-child(odd) {
+  transform: rotate(-0.2deg);
+}
+
+.timeline-list .record-page-card__date {
+  font-size: 1.15rem;
+}
+
+.timeline-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: clamp(2.5rem, 8vw, 4.5rem) 1rem;
+  text-align: center;
+}
+
+.timeline-empty__decoration {
+  margin: 0 0 0.5rem;
+  color: var(--pink);
+  font-size: 2.5rem;
+}
+
+.timeline-empty p:not(.timeline-empty__decoration) {
+  margin: 0.2rem 0 1rem;
+  color: var(--ink-soft);
+}
+
+.record-pages-heading__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.notebook-page {
+  max-width: 70rem;
+  min-height: calc(100vh - 8rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 4.5rem) 0;
+}
+
+.notebook-heading,
+.notebook-content__heading,
+.notebook-day-heading,
+.notebook-month-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.notebook-heading {
+  margin-bottom: 1.5rem;
+}
+
+.notebook-heading h1 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.notebook-layout {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.notebook-sidebar,
+.notebook-content {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: var(--line);
+  border-radius: 1rem;
+  background: var(--paper-bright);
+}
+
+.notebook-sidebar h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.notebook-years {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.notebook-year-link {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.notebook-year-link:hover {
+  border-color: var(--grid);
+}
+
+.notebook-year-link--current {
+  border-color: var(--ink);
+  background: var(--paper);
+  font-weight: 700;
+}
+
+.notebook-content__heading {
+  margin-bottom: 1.25rem;
+}
+
+.notebook-content__heading .eyebrow {
+  margin-bottom: 0.25rem;
+}
+
+.notebook-content__heading h2 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.notebook-period-nav {
+  display: inline-flex;
+  overflow: hidden;
+  border: var(--line);
+  border-radius: 999px;
+}
+
+.notebook-period-link {
+  min-width: 3rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.notebook-period-link:hover {
+  background: rgba(245, 222, 110, 0.35);
+}
+
+.notebook-period-link--current {
+  background: var(--ink);
+  color: var(--paper-bright);
+}
+
+.notebook-period-link--current:hover {
+  background: var(--ink);
+}
+
+.notebook-months {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.notebook-month-card {
+  display: grid;
+  min-height: 6rem;
+  align-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem;
+  border: var(--line);
+  border-radius: 0.75rem;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+
+.notebook-month-card:hover {
+  transform: translateY(-2px);
+}
+
+.notebook-month-card strong {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 1.2rem;
+}
+
+.notebook-month-card span {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.notebook-month-navigation {
+  margin-bottom: 0.75rem;
+}
+
+.notebook-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border-top: var(--line);
+  border-left: var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  list-style: none;
+}
+
+.notebook-calendar > li {
+  min-width: 0;
+  border-right: 1px solid var(--grid);
+  border-bottom: 1px solid var(--grid);
+}
+
+.notebook-calendar__weekday {
+  padding: 0.35rem 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.notebook-calendar__day {
+  display: flex;
+  min-height: clamp(3.1rem, 10vw, 6rem);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: clamp(0.25rem, 1vw, 0.55rem);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.notebook-calendar__day:hover,
+.notebook-calendar__day--has-records {
+  background: rgba(245, 222, 110, 0.3);
+}
+
+.notebook-calendar__day--muted {
+  color: var(--ink-soft);
+  opacity: 0.55;
+}
+
+.notebook-calendar__day--today .notebook-calendar__date {
+  display: grid;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper-bright);
+}
+
+.notebook-calendar__count {
+  color: var(--ink-soft);
+  font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+  overflow-wrap: anywhere;
+}
+
+.notebook-hint {
+  margin: 0.75rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.notebook-day-heading {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--grid);
+}
+
+.notebook-day-heading p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header__inner {
+    min-height: 4rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .brand__sub {
+    display: none;
+  }
+
+  .site-nav {
+    gap: 0.85rem;
+  }
+
+  .site-nav a {
+    font-size: 0.78rem;
+  }
+
+  main {
+    width: min(100% - 2rem, 1100px);
+  }
+
+  .hero {
+    gap: 2.75rem;
+  }
+
+  .journal-spread {
+    min-height: 17rem;
+  }
+
+  .notebook-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notebook-months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .notebook-calendar__day {
+    min-height: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.site-nav__logout,
+.site-nav__register {
+  display: inline-flex;
+  min-height: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.8rem;
+  border: var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav__logout {
+  cursor: pointer;
+}
+
+.site-nav__logout:hover,
+.site-nav__register {
+  background: var(--ink);
+  color: var(--paper-bright);
+}
+
+.site-nav form {
+  margin: 0;
+}
+
+.privacy-note {
+  max-width: 52rem;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  border: 1.5px solid var(--ink);
+  border-radius: 1rem;
+  background: var(--ink);
+  color: var(--paper-bright);
+  text-align: center;
+}
+
+.privacy-note .eyebrow,
+.privacy-note > p:last-child {
+  color: #e2e5ef;
+}
+
+.privacy-note > p:last-child {
+  max-width: 42rem;
+  margin: 1rem auto 0;
+  line-height: 1.8;
+}
+
+.privacy-note h2 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  line-height: 1.5;
+}
+
+.auth-page--layout {
+  display: grid;
+  max-width: 70rem;
+  min-height: calc(100vh - 11rem);
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 28rem);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.auth-art {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  aspect-ratio: 1 / 1.05;
+  margin: 0 auto;
+}
+
+.auth-art__book {
+  position: absolute;
+  inset: 6% 10% 5% 7%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.5rem 1.25rem 1.25rem 0.5rem;
+  background-color: var(--pink);
+  box-shadow: 0.6rem 0.6rem 0 var(--ink);
+  transform: rotate(-3deg);
+}
+
+.auth-art__book::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.25rem;
+  width: 1px;
+  background: var(--ink);
+  content: "";
+  opacity: 0.35;
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+}
+
+.auth-art__title {
+  z-index: 1;
+  padding: 1.25rem;
+  border: 1.5px solid var(--ink);
+  background: rgba(251, 250, 246, 0.8);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.auth-art__tape,
+.auth-card__tape {
+  position: absolute;
+  z-index: 2;
+  top: -0.65rem;
+  left: 20%;
+  width: 5.5rem;
+  height: 1.25rem;
+  background: var(--pink);
+  opacity: 0.85;
+  transform: rotate(-7deg);
+}
+
+.auth-art__sticker {
+  position: absolute;
+  right: 12%;
+  bottom: 12%;
+  display: grid;
+  width: 5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1.5px dashed var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+  transform: rotate(8deg);
+}
+
+.auth-card {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1.5px solid var(--ink);
+  border-radius: 1rem;
+  background: var(--paper-bright);
+  box-shadow: 0.35rem 0.35rem 0 rgba(38, 49, 92, 0.12);
+}
+
+.auth-card__tape {
+  top: -0.7rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.auth-card__tape--yellow {
+  background: var(--yellow);
+}
+
+.auth-card h1 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  line-height: 1.4;
+}
+
+.auth-page__intro {
+  margin: 0.5rem 0 0;
+}
+
+.auth-card .auth-form {
+  margin-top: 1.5rem;
+}
+
+.auth-form__field input,
+.record-page-form__field input,
+.record-page-form__field textarea,
+.record-page-form__field select,
+.record-book-form input,
+.editor-panel-card input[type="text"],
+.editor-panel-card select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.65rem 0.75rem;
+  border: var(--line);
+  border-radius: 0.65rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.auth-form__field input:focus-visible,
+.record-page-form__field input:focus-visible,
+.record-page-form__field textarea:focus-visible,
+.record-page-form__field select:focus-visible,
+.editor-panel-card input:focus-visible,
+.editor-panel-card select:focus-visible,
+.record-editor__fallback textarea:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+.notebook-sidebar__years-title {
+  margin-top: 1.4rem !important;
+}
+
+.record-editor {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: var(--line);
+  border-radius: 1rem;
+  background: var(--paper-bright);
+}
+
+.record-editor__header,
+.record-editor__layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.record-editor__app {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.record-editor__form-layout {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.record-editor__header {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.record-editor__date-label {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.record-editor__status {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.record-editor__save-state {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.record-editor__save-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+.record-editor__canvas-column {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.record-editor__canvas-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(80%, 22rem);
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: var(--ink-soft);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+.record-editor__workspace {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.record-editor__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border: var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+}
+
+.editor-tool {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--grid);
+  border-radius: 0.6rem;
+  background: var(--paper-bright);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.editor-tool:hover {
+  border-color: var(--ink);
+  background: rgba(245, 222, 110, 0.35);
+}
+
+.editor-tool--remove {
+  margin-left: auto;
+}
+
+.editor-tool--file {
+  position: relative;
+}
+
+.editor-tool--file:focus-within {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+.editor-tool--file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.record-editor__canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 48rem;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.4rem;
+  background-color: var(--paper);
+}
+
+.record-editor__canvas--blank,
+.record-page-canvas--blank {
+  background: var(--paper-bright);
+}
+
+.record-editor__canvas--grid,
+.record-page-canvas--grid {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+}
+
+.record-editor__canvas--dot,
+.record-page-canvas--dot {
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--grid) 1.3px, transparent 1.3px);
+  background-size: 1.1rem 1.1rem;
+}
+
+.record-editor__canvas--line,
+.record-page-canvas--line {
+  background-color: var(--paper);
+  background-image: linear-gradient(transparent 1.7rem, var(--grid) 1.75rem);
+  background-size: 100% 1.75rem;
+}
+
+.canvas-element {
+  position: absolute;
+  z-index: 1;
+  min-width: 2rem;
+  touch-action: none;
+}
+
+.canvas-element--selected {
+  outline: 1px dashed var(--ink);
+  outline-offset: 0.25rem;
+}
+
+.canvas-element__drag {
+  position: absolute;
+  z-index: 2;
+  top: -0.8rem;
+  left: -0.7rem;
+  display: grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper-bright);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: grab;
+}
+
+.canvas-element--text textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 1rem/1.7 "Yu Mincho", "Hiragino Mincho ProN", serif;
+  resize: both;
+}
+
+.canvas-element--tape {
+  height: 1.35rem;
+  border: 0;
+  opacity: 0.85;
+}
+
+.canvas-element--tape-pink {
+  background: var(--pink);
+}
+
+.canvas-element--tape-yellow {
+  background: var(--yellow);
+}
+
+.canvas-element--tape-stripe {
+  background: repeating-linear-gradient(45deg, var(--pink) 0 6px, var(--paper-bright) 6px 12px);
+}
+
+.canvas-element--sticker {
+  display: grid;
+  min-width: 4.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1.5px dashed var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 0.78rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.canvas-element__sticker-label {
+  width: 100%;
+  padding: 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+}
+
+.canvas-element__sticker-label:focus-visible {
+  outline: 2px dashed var(--ink);
+}
+
+.canvas-element--image {
+  padding: 0.3rem 0.3rem 1rem;
+  border: 1px solid var(--grid);
+  background: var(--paper-bright);
+  box-shadow: 0 0.35rem 0.8rem rgba(38, 49, 92, 0.2);
+}
+
+.canvas-element--image img {
+  display: block;
+  width: 100%;
+  max-height: 15rem;
+  object-fit: contain;
+}
+
+.editor-panel-card {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.9rem;
+  border: var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+}
+
+.editor-panel-card h2,
+.editor-panel-card legend {
+  margin: 0;
+  padding: 0 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.paper-style-picker {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.paper-style-picker__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.paper-choice {
+  display: grid;
+  grid-template-columns: auto 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.45rem;
+  border: 1px solid var(--grid);
+  border-radius: 0.55rem;
+  background: var(--paper-bright);
+  color: var(--ink);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.paper-choice:has(input:checked) {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.paper-choice input {
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.paper-choice input:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: 2px;
+}
+
+.paper-choice__sample {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--grid);
+  background-color: var(--paper);
+}
+
+.paper-choice--blank .paper-choice__sample {
+  background: var(--paper-bright);
+}
+
+.paper-choice--grid .paper-choice__sample {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 0.5rem 0.5rem;
+}
+
+.paper-choice--dot .paper-choice__sample {
+  background-image: radial-gradient(var(--ink-soft) 1px, transparent 1px);
+  background-size: 0.4rem 0.4rem;
+}
+
+.paper-choice--line .paper-choice__sample {
+  background-image: linear-gradient(transparent 0.45rem, var(--grid) 0.48rem);
+  background-size: 100% 0.5rem;
+}
+
+.record-editor__element-settings {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 0.9rem;
+  border: var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+}
+
+.record-editor__element-settings h2 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.record-editor__element-settings label {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.record-editor__element-settings output {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.record-editor__element-settings p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.record-editor__settings-hint {
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--grid);
+}
+
+.editor-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem;
+  border: 1px solid var(--grid);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.editor-radio input {
+  margin-top: 0.25rem;
+  accent-color: var(--ink);
+}
+
+.editor-radio strong,
+.editor-radio small {
+  display: block;
+}
+
+.editor-radio strong {
+  font-size: 0.82rem;
+}
+
+.editor-radio small {
+  margin-top: 0.15rem;
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+}
+
+.record-editor__fallback {
+  display: grid;
+  gap: 0.6rem;
+  color: var(--ink-soft);
+}
+
+.record-editor__fallback summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.record-editor__fallback textarea {
+  width: 100%;
+  min-height: 8rem;
+  padding: 0.7rem;
+  border: var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.record-page-canvas {
+  position: relative;
+  min-height: 38rem;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.5rem;
+}
+
+.record-page-canvas__text,
+.record-page-canvas__tape,
+.record-page-canvas__sticker,
+.record-page-canvas__image {
+  position: absolute;
+  margin: 0;
+}
+
+.record-page-canvas__text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+.record-page-canvas__tape {
+  height: 1.4rem;
+  opacity: 0.85;
+}
+
+.record-page-canvas__tape--pink {
+  background: var(--pink);
+}
+
+.record-page-canvas__tape--yellow {
+  background: var(--yellow);
+}
+
+.record-page-canvas__tape--stripe {
+  background: repeating-linear-gradient(45deg, var(--pink) 0 6px, var(--paper-bright) 6px 12px);
+}
+
+.record-page-canvas__sticker {
+  display: grid;
+  min-width: 4.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0.5rem;
+  border: 1.5px dashed var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.record-page-canvas__image {
+  padding: 0.4rem 0.4rem 1.3rem;
+  background: var(--paper-bright);
+  box-shadow: 0 0.35rem 0.8rem rgba(38, 49, 92, 0.2);
+}
+
+.record-page-canvas__image img {
+  display: block;
+  width: 100%;
+  max-height: 20rem;
+  object-fit: contain;
+}
+
+.record-page-tags,
+.explore-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-page-tags .chip,
+.explore-tags .chip {
+  display: inline-flex;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.chip--current {
+  background: var(--ink) !important;
+  color: var(--paper-bright);
+}
+
+.record-page-share-link {
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.explore-page {
+  min-height: calc(100vh - 11rem);
+  padding: clamp(2.5rem, 7vw, 4.5rem) 0;
+}
+
+.explore-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.explore-heading > * {
+  min-width: 0;
+}
+
+.explore-heading h1 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  text-wrap: balance;
+}
+
+.explore-heading p:not(.eyebrow) {
+  margin: 0.5rem 0 0;
+  color: var(--ink-soft);
+}
+
+.explore-search {
+  display: flex;
+  min-width: 0;
+  gap: 0.5rem;
+}
+
+.explore-search input {
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--paper-bright);
+  color: var(--ink);
+  font: inherit;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.explore-card {
+  overflow: hidden;
+  border: var(--line);
+  border-radius: 1rem;
+  background: var(--paper-bright);
+  transition: transform 160ms ease;
+}
+
+.explore-card:hover {
+  transform: translateY(-3px) rotate(-0.3deg);
+}
+
+.explore-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.explore-card__image,
+.explore-card__paper {
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: var(--line);
+  background-color: var(--paper);
+}
+
+.explore-card__image img {
+  display: block;
+  width: 100%;
+  max-height: 18rem;
+  object-fit: cover;
+}
+
+.explore-card__paper--grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+}
+
+.explore-card__paper--dot {
+  background-image: radial-gradient(var(--grid) 1.3px, transparent 1.3px);
+  background-size: 1rem 1rem;
+}
+
+.explore-card__paper--line {
+  background-image: linear-gradient(transparent 1.5rem, var(--grid) 1.55rem);
+  background-size: 100% 1.55rem;
+}
+
+.explore-card__paper span {
+  padding: 0.5rem 1rem;
+  border: 1px dashed var(--ink);
+  background: var(--paper-bright);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+.explore-card__content {
+  padding: 1rem;
+}
+
+.explore-card__content time,
+.explore-card__author {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.explore-card__author {
+  margin: 0.25rem 0;
+}
+
+.explore-card__body {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0.6rem 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.explore-card__tags {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .record-editor__layout {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    align-items: start;
+  }
+
+  .record-editor__form-layout {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: start;
+  }
+
+  .record-editor__panel {
+    position: sticky;
+    top: 6rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .explore-heading {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .timeline-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .site-header__inner {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow: visible;
+    padding-bottom: 0.25rem;
+    gap: 0.15rem 1rem;
+  }
+
+  .site-nav a,
+  .site-nav__logout,
+  .site-nav__register {
+    flex: none;
+    font-size: 0.78rem;
+  }
+
+  .auth-page--layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .auth-art {
+    max-width: 15rem;
+    aspect-ratio: 1.2;
+  }
+
+  .auth-art__book {
+    inset: 0.5rem 1.5rem;
+  }
+
+  .auth-art__title {
+    font-size: 1.3rem;
+  }
+
+  .record-editor__header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .record-editor__panel {
+    position: static;
+  }
+
+  .timeline-sheet {
+    padding: 1rem;
+  }
+
+  .record-page-canvas {
+    min-height: 28rem;
+  }
+
+  .explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .explore-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explore-search {
+    flex-wrap: wrap;
+  }
+
+  .explore-search input {
+    flex-basis: 100%;
+  }
+
+  .editor-tool {
+    min-height: 2.75rem;
+  }
+
+  .record-page-canvas {
+    min-height: 24rem;
+  }
+}

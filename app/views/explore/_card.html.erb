@@ -1,0 +1,23 @@
+<article class="explore-card">
+  <%= link_to record_page_path(record_page), class: "explore-card__link" do %>
+    <% if (attachment = record_page.images_attachments.first) %>
+      <div class="explore-card__image">
+        <%= image_tag record_page_image_path(record_page, attachment), alt: "" %>
+      </div>
+    <% else %>
+      <div class="explore-card__paper explore-card__paper--<%= record_page.paper_style %>" aria-hidden="true">
+        <span>てふてふ</span>
+      </div>
+    <% end %>
+    <div class="explore-card__content">
+      <time datetime="<%= record_page.record_date.iso8601 %>">
+        <%= record_page.record_date.strftime("%Y年%m月%d日") %>
+      </time>
+      <p class="explore-card__author"><%= record_page.user.display_name %></p>
+      <p class="explore-card__body"><%= record_page.body %></p>
+      <% if record_page.tags.any? %>
+        <span class="explore-card__tags"><%= record_page.tags.map { |tag| "##{tag}" }.join(" ") %></span>
+      <% end %>
+    </div>
+  <% end %>
+</article>

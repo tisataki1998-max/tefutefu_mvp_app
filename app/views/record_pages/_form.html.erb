@@ -1,0 +1,117 @@
+<% editor_elements = record_page.editor_data.fetch("elements", []) %>
+<% if editor_elements.empty? && record_page.body.present? %>
+  <% editor_elements = [ { "type" => "text", "text" => record_page.body, "x" => 8, "y" => 10, "width" => 72, "rotation" => 0 } ] %>
+<% end %>
+<% image_attachments = record_page.images_attachments.to_a %>
+<% existing_images = image_attachments.each_with_index.map do |attachment, index|
+  { index: index, url: record_page_image_path(record_page, attachment) }
+end %>
+
+<% if record_page.errors.any? %>
+  <div class="form-message form-message--error" role="alert">
+    <p>入力内容を確認してください。</p>
+    <ul>
+      <% record_page.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: record_page,
+  class: "record-page-form",
+  html: { data: { record_page_editor: true }, enctype: "multipart/form-data" } do |form| %>
+  <div class="record-page-form__field record-editor__date">
+    <%= form.label :record_date, "記録日" %>
+    <%= form.date_field :record_date, required: true, data: { record_date: true } %>
+  </div>
+
+  <% if record_page.new_record? %>
+    <div class="record-page-form__field">
+      <%= form.label :record_book_id, "記録帳" %>
+      <%= form.collection_select :record_book_id,
+        Current.user.record_books.order(:created_at, :id),
+        :id,
+        :name,
+        {},
+        required: true %>
+    </div>
+  <% else %>
+    <p class="record-page-form__hint">記録帳：<%= record_page.record_book.name %></p>
+  <% end %>
+
+  <div class="record-editor">
+    <div class="record-editor__form-layout">
+      <div
+        id="record-page-editor-root"
+        data-record-page-editor-root
+        data-initial-elements="<%= editor_elements.to_json %>"
+        data-images="<%= existing_images.to_json %>"
+        data-paper-style="<%= record_page.paper_style %>"
+        data-record-date="<%= record_page.record_date&.iso8601 %>"
+        data-allow-images="<%= (Rails.env.development? || Rails.env.test?).to_s %>"
+      ></div>
+
+      <aside class="record-editor__panel" aria-label="ページ設定">
+        <section class="editor-panel-card">
+          <fieldset class="paper-style-picker">
+            <legend>紙面</legend>
+            <div class="paper-style-picker__options">
+              <% RecordPage::PAPER_STYLES.each do |paper_style| %>
+                <label class="paper-choice paper-choice--<%= paper_style %>">
+                  <%= form.radio_button :paper_style, paper_style %>
+                  <span class="paper-choice__sample" aria-hidden="true"></span>
+                  <span><%= { "blank" => "白紙", "grid" => "方眼", "dot" => "ドット", "line" => "罫線" }.fetch(paper_style) %></span>
+                </label>
+              <% end %>
+            </div>
+          </fieldset>
+        </section>
+
+        <fieldset class="editor-panel-card">
+          <legend>公開範囲</legend>
+          <% RecordPage::VISIBILITIES.each do |visibility| %>
+            <label class="editor-radio">
+              <%= form.radio_button :visibility, visibility %>
+              <span>
+                <strong><%= { "private" => "自分だけ", "link" => "専用リンクで共有", "public" => "みんなに公開" }.fetch(visibility) %></strong>
+                <small><%= { "private" => "本人以外には表示されません", "link" => "リンクを知っている人だけが閲覧できます", "public" => "みんなの記録に表示されます" }.fetch(visibility) %></small>
+              </span>
+            </label>
+          <% end %>
+        </fieldset>
+
+        <section class="editor-panel-card">
+          <h2>タグ</h2>
+          <%= form.text_field :tag_list,
+            value: record_page.tag_list || record_page.tags.join(", "),
+            placeholder: "喫茶店, おやつ",
+            maxlength: 310,
+            aria: { describedby: "record-page-tags-help" } %>
+          <p id="record-page-tags-help" class="record-page-form__hint">カンマ区切りで10個まで入力できます。</p>
+        </section>
+      </aside>
+    </div>
+
+    <%= form.hidden_field :editor_data_json, value: "", data: { editor_json: true } %>
+    <details class="record-editor__fallback">
+      <summary>本文をテキストで編集する</summary>
+      <%= form.text_area :body,
+        value: record_page.body,
+        rows: 8,
+        aria: { describedby: "record-page-body-help" },
+        data: { editor_body_fallback: true } %>
+      <p id="record-page-body-help" class="record-page-form__hint">本文は1,000文字以内です。</p>
+    </details>
+    <noscript>
+      <p class="form-message form-message--error">ページ編集ツールを使うにはJavaScriptを有効にしてください。本文欄から記録を保存できます。</p>
+    </noscript>
+  </div>
+
+  <div class="record-page-actions">
+    <%= form.submit record_page.new_record? ? "記録を保存" : "変更を保存", class: "button button--primary" %>
+    <%= link_to "キャンセル",
+      record_page.persisted? ? record_page_path(record_page) : notebook_path(record_book_id: @record_book.id),
+      class: "text-link" %>
+  </div>
+<% end %>

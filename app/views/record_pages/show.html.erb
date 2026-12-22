@@ -1,0 +1,45 @@
+<% content_for :title, "記録 - てふてふ" %>
+
+<main class="record-pages-page record-detail-page">
+  <%= render "flash" %>
+
+  <article class="record-page-card">
+    <p class="eyebrow">MY JOURNAL</p>
+    <h1 class="record-page-card__date">
+      <time datetime="<%= @record_page.record_date.iso8601 %>">
+        <%= @record_page.record_date.strftime("%Y年%m月%d日") %>
+      </time>
+    </h1>
+    <% if @record_page.user_id != Current.user&.id %>
+      <p class="record-page-card__author"><%= @record_page.user.display_name %></p>
+    <% end %>
+    <%= render "page_content", record_page: @record_page, shared: @shared_page %>
+    <% if @record_page.tags.any? %>
+      <ul class="record-page-tags" aria-label="タグ">
+        <% @record_page.tags.each do |tag| %>
+          <li><%= link_to "##{tag}", explore_path(tag: tag), class: "chip" %></li>
+        <% end %>
+      </ul>
+    <% end %>
+    <% if @owned && @record_page.visibility == "link" %>
+      <p class="record-page-share-link">
+        専用共有リンク：
+        <%= link_to shared_record_page_path(@record_page.share_token),
+          shared_record_page_path(@record_page.share_token),
+          class: "text-link" %>
+      </p>
+    <% elsif @owned && @record_page.visibility == "public" %>
+      <p class="record-page-share-link">この記録は「みんなの記録」に公開されています。</p>
+    <% end %>
+  </article>
+
+  <% if @owned %>
+    <nav class="record-page-actions" aria-label="記録の操作">
+      <%= link_to "記録帳へ戻る", notebook_path(record_book_id: @record_page.record_book_id), class: "button" %>
+      <%= link_to "編集", edit_record_page_path(@record_page), class: "button button--primary" %>
+      <%= link_to "削除", confirm_destroy_record_page_path(@record_page), class: "button button--danger" %>
+    </nav>
+  <% else %>
+    <p class="record-pages-back"><%= link_to "みんなの記録へ戻る", explore_path, class: "text-link" %></p>
+  <% end %>
+</main>

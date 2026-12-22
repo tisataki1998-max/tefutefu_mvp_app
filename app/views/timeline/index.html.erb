@@ -1,0 +1,50 @@
+<% content_for :title, "タイムライン - てふてふ" %>
+
+<main class="record-pages-page timeline-page">
+  <header class="timeline-heading">
+    <div>
+      <p class="eyebrow">TIMELINE</p>
+      <h1>タイムライン</h1>
+      <p class="timeline-heading__description">現在は自分の記録だけを表示しています。日々のページを、新しい順に振り返りましょう。</p>
+    </div>
+    <%= link_to "新しい記録", new_record_page_path, class: "button button--primary" %>
+  </header>
+
+  <section class="timeline-sheet" aria-label="自分の記録">
+    <header class="timeline-sheet__header">
+      <span class="timeline-sheet__mark" aria-hidden="true">✦</span>
+      <div>
+        <p class="eyebrow">MY PAGES</p>
+        <h2>わたしの記録</h2>
+      </div>
+      <span class="timeline-sheet__count">新しい順</span>
+    </header>
+
+    <% if @record_pages.any? %>
+      <ol class="record-pages-list timeline-list" aria-label="タイムライン">
+        <%= render partial: "record_pages/feed_item", collection: @record_pages, as: :record_page, locals: { show_author: true } %>
+      </ol>
+    <% else %>
+      <div class="timeline-empty">
+        <p class="timeline-empty__decoration" aria-hidden="true">✿</p>
+        <h2>最初のページをつくりませんか？</h2>
+        <p>記録したい日を選んで、あなたの言葉を残してみましょう。</p>
+        <%= link_to "記録を書く", new_record_page_path, class: "button button--primary" %>
+      </div>
+    <% end %>
+  </section>
+
+  <% if @has_previous_page || @has_next_page %>
+    <nav class="timeline-pagination" aria-label="タイムラインのページ">
+      <% if @has_previous_page %>
+        <%= link_to "新しい記録", timeline_path(page: @page - 1), class: "button" %>
+      <% end %>
+      <span>ページ <%= @page %></span>
+      <% if @has_next_page %>
+        <%= link_to "古い記録", timeline_path(page: @page + 1), class: "button" %>
+      <% end %>
+    </nav>
+  <% end %>
+
+  <p class="record-pages-back"><%= link_to "マイページへ戻る", account_path, class: "text-link" %></p>
+</main>

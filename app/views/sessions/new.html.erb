@@ -1,0 +1,41 @@
+<% content_for :title, "ログイン - てふてふ" %>
+
+<main class="auth-page auth-page--layout">
+  <div class="auth-art" aria-hidden="true">
+    <div class="auth-art__book grid-paper">
+      <span class="auth-art__tape"></span>
+      <span class="auth-art__title">おかえり<br>なさい</span>
+      <span class="auth-art__sticker">ʚ ɞ</span>
+    </div>
+  </div>
+
+  <section class="auth-card" aria-labelledby="login-title">
+    <span class="auth-card__tape auth-card__tape--yellow" aria-hidden="true"></span>
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1 id="login-title">おかえりなさい。</h1>
+    <p class="auth-page__intro">きのうの続きから、また綴じていきましょう。</p>
+
+    <% if flash[:alert] %>
+      <p class="form-message form-message--error" role="alert"><%= flash[:alert] %></p>
+    <% end %>
+    <% if flash[:notice] %>
+      <p class="form-message form-message--notice" role="status"><%= flash[:notice] %></p>
+    <% end %>
+
+    <%= form_with url: session_path, class: "auth-form" do |form| %>
+      <div class="auth-form__field">
+        <%= form.label :email_address, "メールアドレス" %>
+        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", value: params[:email_address] %>
+      </div>
+      <div class="auth-form__field">
+        <%= form.label :password, "パスワード" %>
+        <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+      </div>
+      <%= form.submit "ログイン", class: "button button--primary" %>
+    <% end %>
+
+    <p class="auth-page__footer">
+      アカウントをお持ちでない方は、<%= link_to "新規登録", new_registration_path %>
+    </p>
+  </section>
+</main>

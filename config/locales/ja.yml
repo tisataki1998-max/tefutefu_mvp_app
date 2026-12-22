@@ -1,0 +1,37 @@
+ja:
+  errors:
+    format: "%{attribute}%{message}"
+    messages:
+      blank: "を入力してください"
+      invalid: "は正しい形式で入力してください"
+      inclusion: "に指定できない値です"
+      taken: "はすでに使用されています"
+      too_long: "%{count}文字以内で入力してください"
+      too_short: "%{count}文字以上で入力してください"
+  activerecord:
+    attributes:
+      user:
+        display_name: 表示名
+        email_address: メールアドレス
+        password: パスワード
+      record_book:
+        name: 記録帳名
+      record_page:
+        body: 本文
+        editor_data: ページ編集データ
+        images: 写真
+        paper_style: 紙面
+        record_book: 記録帳
+        record_date: 記録日
+        tags: タグ
+        visibility: 公開範囲
+    errors:
+      models:
+        record_page:
+          attributes:
+            body:
+              too_long: "は1,000文字以内で入力してください"
+        user:
+          attributes:
+            password:
+              too_short: "は12文字以上で入力してください"

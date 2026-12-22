@@ -1,0 +1,55 @@
+<% content_for :title, "アカウント登録 - てふてふ" %>
+
+<main class="auth-page auth-page--layout">
+  <div class="auth-art" aria-hidden="true">
+    <div class="auth-art__book grid-paper">
+      <span class="auth-art__tape"></span>
+      <span class="auth-art__title">あなたの<br>記録帳</span>
+      <span class="auth-art__sticker">きょう<br>から</span>
+    </div>
+  </div>
+
+  <section class="auth-card" aria-labelledby="registration-title">
+    <span class="auth-card__tape" aria-hidden="true"></span>
+    <p class="eyebrow">START YOUR JOURNAL</p>
+    <h1 id="registration-title">あなたの記録帳を、<br>1冊つくりましょう。</h1>
+    <p class="auth-page__intro">表示名、メールアドレス、パスワードを登録します。</p>
+
+    <% if @user.errors.any? %>
+      <div class="form-message form-message--error" role="alert">
+        <p>入力内容を確認してください。</p>
+        <ul>
+          <% if @user.errors[:display_name].any? %>
+            <li>表示名を入力してください（50文字以内）。</li>
+          <% end %>
+          <% if @user.errors[:email_address].any? %>
+            <li>有効なメールアドレスを入力してください。すでに登録済みの場合はログインしてください。</li>
+          <% end %>
+          <% if @user.errors[:password].any? %>
+            <li>パスワードは12文字以上で入力してください。長すぎる場合は短くしてください。</li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @user, url: registrations_path, class: "auth-form" do |form| %>
+      <div class="auth-form__field">
+        <%= form.label :display_name, "表示名" %>
+        <%= form.text_field :display_name, required: true, maxlength: 50, autocomplete: "name", autofocus: true %>
+      </div>
+      <div class="auth-form__field">
+        <%= form.label :email_address, "メールアドレス" %>
+        <%= form.email_field :email_address, required: true, autocomplete: "email" %>
+      </div>
+      <div class="auth-form__field">
+        <%= form.label :password, "パスワード（12文字以上）" %>
+        <%= form.password_field :password, required: true, minlength: 12, autocomplete: "new-password" %>
+      </div>
+      <%= form.submit "アカウントを作成", class: "button button--primary" %>
+    <% end %>
+
+    <p class="auth-page__footer">
+      すでにアカウントをお持ちの方は、<%= link_to "ログイン", new_session_path %>
+    </p>
+  </section>
+</main>

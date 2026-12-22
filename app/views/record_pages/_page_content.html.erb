@@ -1,0 +1,27 @@
+<% elements = record_page.editor_data.fetch("elements", []) %>
+<% if elements.empty? && record_page.body.present? %>
+  <% elements = [ { "type" => "text", "text" => record_page.body, "x" => 8, "y" => 10, "width" => 72, "rotation" => 0 } ] %>
+<% end %>
+<% image_attachments = record_page.images_attachments.to_a %>
+
+<div class="record-page-canvas record-page-canvas--<%= record_page.paper_style %>">
+  <% elements.each do |element| %>
+    <% element_style = "left: #{element["x"]}%; top: #{element["y"]}%; width: #{element["width"]}%; transform: rotate(#{element.fetch("rotation", 0)}deg);" %>
+    <% case element["type"] %>
+    <% when "text" %>
+      <p class="record-page-canvas__text" style="<%= element_style %>"><%= element["text"] %></p>
+    <% when "tape" %>
+      <span class="record-page-canvas__tape record-page-canvas__tape--<%= element["variant"] %>" style="<%= element_style %>" aria-hidden="true"></span>
+    <% when "sticker" %>
+      <span class="record-page-canvas__sticker" style="<%= element_style %>"><%= element["label"] %></span>
+    <% when "image" %>
+      <% attachment = image_attachments[element["image_index"]] %>
+      <% if attachment %>
+        <% image_path = shared ? shared_record_page_image_path(record_page.signed_id(purpose: :shared_record_page), attachment) : record_page_image_path(record_page, attachment) %>
+        <figure class="record-page-canvas__image" style="<%= element_style %>">
+          <%= image_tag image_path, alt: "記録に追加した写真" %>
+        </figure>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

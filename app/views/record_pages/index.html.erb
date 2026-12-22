@@ -1,0 +1,26 @@
+<% content_for :title, "記録一覧 - てふてふ" %>
+
+<main class="record-pages-page">
+  <header class="record-pages-heading">
+    <div>
+      <p class="eyebrow">MY JOURNAL</p>
+      <h1>記録一覧</h1>
+    </div>
+    <div class="record-pages-heading__actions">
+      <%= link_to "記録帳", notebook_path, class: "button" %>
+      <%= link_to "新しい記録", new_record_page_path, class: "button button--primary" %>
+    </div>
+  </header>
+
+  <%= render "flash" %>
+
+  <% if @record_pages.any? %>
+    <ol class="record-pages-list" aria-label="記録一覧">
+      <%= render partial: "record_pages/feed_item", collection: @record_pages, as: :record_page, locals: { show_author: false } %>
+    </ol>
+  <% else %>
+    <p class="record-pages-empty">まだ記録がありません。最初の一ページを作成しましょう。</p>
+  <% end %>
+
+  <p class="record-pages-back"><%= link_to "マイページへ戻る", account_path, class: "text-link" %></p>
+</main>

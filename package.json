@@ -1,0 +1,17 @@
+{
+  "name": "tefutefu-mvp-app",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "esbuild app/javascript/record_page_editor.jsx --bundle --platform=browser --target=es2020 --format=iife --minify --define:process.env.NODE_ENV='\"production\"' --outfile=app/assets/javascripts/record_page_editor.js"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

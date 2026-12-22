@@ -1,0 +1,11 @@
+one:
+  user: one
+  record_book: one
+  record_date: 2026-12-16
+  body: MyText
+
+two:
+  user: two
+  record_book: two
+  record_date: 2026-12-16
+  body: MyText

@@ -1,0 +1,23 @@
+<% content_for :title, "マイページ - てふてふ" %>
+
+<main class="account-page">
+  <h1>マイページ</h1>
+
+  <% if flash[:notice] %>
+    <p class="form-message form-message--notice"><%= flash[:notice] %></p>
+  <% end %>
+
+  <section class="account-card" aria-label="アカウント情報">
+    <div>
+      <p class="account-card__name"><%= @user.display_name %></p>
+      <p class="account-card__email"><%= @user.email_address %></p>
+    </div>
+    <nav class="account-card__actions" aria-label="マイページの操作">
+      <%= link_to "記録帳", notebook_path, class: "button" %>
+      <%= link_to "タイムライン", timeline_path, class: "button" %>
+      <%= link_to "記録一覧", record_pages_path, class: "button" %>
+      <%= link_to "新しい記録", new_record_page_path, class: "button button--primary" %>
+      <%= button_to "ログアウト", session_path, method: :delete, class: "button" %>
+    </nav>
+  </section>
+</main>

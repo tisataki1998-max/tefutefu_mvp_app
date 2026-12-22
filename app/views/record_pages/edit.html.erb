@@ -1,0 +1,13 @@
+<% content_for :title, "記録の編集 - てふてふ" %>
+<% content_for :head do %>
+  <%= javascript_include_tag "record_page_editor", defer: true %>
+<% end %>
+
+<main class="record-pages-page">
+  <header class="record-pages-heading">
+    <h1>記録の編集</h1>
+    <%= link_to "記録へ戻る", record_page_path(@record_page), class: "text-link" %>
+  </header>
+
+  <%= render "form", record_page: @record_page %>
+</main>
