@@ -389,3 +389,6 @@ Reactについては**本リリース後に組み込む方向で検討**する�
 その後、React単体のキャッチアップを行い、アプリに組み込む技術的な検証をした上で、組み込むかどうかを判断する形が理想かもしれません。
 
 FigmaのURL：https://www.figma.com/design/XBNTfbjdssufdjLpT2Br2M/%E7%84%A1%E9%A1%8C?node-id=0-1&p=f&m=draw
+
+
+ER図：　[![Image from Gyazo](https://i.gyazo.com/873fa3f06cbbf2f0b74d433884e1ad2f.png)](https://gyazo.com/873fa3f06cbbf2f0b74d433884e1ad2f)
